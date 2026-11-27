@@ -4,6 +4,7 @@ const sun = document.querySelector('.sun');
 const bullets = document.querySelector('.bullets');
 const remaining = document.querySelector('#remaining');
 const modal = document.querySelector('.modal');
+const dogScene = document.querySelector('.dog-scene');
 const result = document.querySelector('#result');
 const restart = document.querySelector('.restart');
 const audio = {
@@ -24,8 +25,8 @@ function playSound(sound) {
 
 function renderAttempts() {
   remaining.textContent = attempts === 1
-    ? '1 intento restante'
-    : attempts + ' intentos restantes';
+    ? '1 shot left'
+    : attempts + ' shots left';
   bullets.replaceChildren(...Array.from({ length: MAX_ATTEMPTS }, (_, i) => {
     const bullet = document.createElement('span');
     bullet.className = i < attempts ? 'bullet' : 'bullet used';
@@ -55,14 +56,58 @@ function fly() {
   flight.onfinish = fly;
 }
 
+function showResult(won) {
+  result.textContent = won ? "You win!" : "You missed!";
+  modal.showModal();
+  restart.focus();
+}
+
 function finish(won) {
   playing = false;
   flight?.pause();
   duck.disabled = true;
-  if (won) playSound(audio.duck);
-  result.textContent = won ? '¡Has ganado!' : '¡Has perdido!';
-  modal.showModal();
-  restart.focus();
+  if (won) {
+    playSound(audio.duck);
+    showResult(true);
+    return;
+  }
+  duck.hidden = true;
+  dogScene.hidden = false;
+  laugh();
+  setTimeout(() => {
+    dogScene.hidden = true;
+    showResult(false);
+  }, 2350);
+}
+
+function laugh() {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    const context = new Audio();
+    context.resume().catch(() => {});
+    const start = context.currentTime + .28;
+    for (let i = 0; i < 5; i++) {
+      const t = start + i * .22;
+      const voice = context.createOscillator();
+      const gain = context.createGain();
+      const filter = context.createBiquadFilter();
+      voice.type = 'triangle';
+      voice.frequency.setValueAtTime(310 - i * 12, t);
+      voice.frequency.exponentialRampToValueAtTime(150, t + .16);
+      filter.type = 'bandpass';
+      filter.frequency.value = 650;
+      gain.gain.setValueAtTime(.001, t);
+      gain.gain.exponentialRampToValueAtTime(.24, t + .025);
+      gain.gain.exponentialRampToValueAtTime(.001, t + .19);
+      voice.connect(filter).connect(gain).connect(context.destination);
+      voice.start(t);
+      voice.stop(t + .20);
+    }
+    setTimeout(() => context.close().catch(() => {}), 1900);
+  } catch {
+    // The animation still runs if audio is unavailable.
+  }
 }
 
 function shoot(hit) {
@@ -75,6 +120,8 @@ function shoot(hit) {
 }
 
 function start() {
+  dogScene.hidden = true;
+  duck.hidden = false;
   if (modal.open) modal.close();
   attempts = MAX_ATTEMPTS;
   playing = true;

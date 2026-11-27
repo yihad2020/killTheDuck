@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Un juego de puntería en el navegador. Seis intentos para acertar al pato.">
+  <meta name="description" content="A browser arcade game. Hit the duck in six shots.">
   <title>Kill the Duck</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/function.js" defer></script>
@@ -17,17 +17,18 @@
       </svg>
     </div>
     <header class="hud">
-      <div><h1>Kill the Duck</h1><p>Acertá al pato en seis intentos.</p></div>
-      <button class="sun" type="button" aria-label="Cambiar tema" aria-pressed="false"></button>
+      <div><h1>Kill the Duck</h1><p>Hit the duck in six shots.</p></div>
+      <button class="sun" type="button" aria-label="Toggle day and night" aria-pressed="false"></button>
     </header>
-    <button class="duck" type="button" aria-label="Pato"></button>
+    <button class="duck" type="button" aria-label="Duck"></button>
+    <div class="dog-scene" hidden aria-hidden="true"><img src="img/laughing-dog.svg" alt=""></div>
     <footer class="ammo">
-      <p id="remaining" role="status">6 intentos restantes</p>
+      <p id="remaining" role="status">6 shots left</p>
       <div class="bullets" aria-hidden="true"></div>
     </footer>
-    <dialog class="modal">
+    <dialog class="modal" aria-labelledby="result">
       <h2 id="result"></h2>
-      <button class="restart" type="button">Volver a jugar</button>
+      <button class="restart" type="button">Play again</button>
     </dialog>
     <audio id="duck_mp3" src="sounds/duck.mp3" preload="auto"></audio>
     <audio id="gunshot_mp3" src="sounds/gunshot2.mp3" preload="auto"></audio>
