@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#529cc5"/><stop offset=".73" stop-color="#b4d9d8"/><stop offset="1" stop-color="#f2dca5"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#98bcb5"/><stop offset="1" stop-color="#345f68"/></linearGradient>
+<linearGradient id="land" x2="0" y2="1"><stop stop-color="#758e4b"/><stop offset="1" stop-color="#344b2b"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+<g id="tree"><path d="M-3 0L-2-40H3L4 0Z" fill="#43503a"/><path d="M0-92L-22-48H-12L-30-20H30L12-48H22Z" fill="#435e49"/></g>
+<g id="reed" fill="none" stroke="#384b2d" stroke-width="3" stroke-linecap="round"><path d="M0 0Q-10-36-22-48M0 0Q7-42 18-60M0 0Q0-55-4-82"/><path d="M-4-73L-4-85M18-53L18-63" stroke="#715436" stroke-width="7"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V900H0Z"/>
+<g fill="#fff9e6" opacity=".55" filter="url(#soft)"><ellipse cx="260" cy="180" rx="160" ry="24"/><ellipse cx="210" cy="163" rx="75" ry="35"/><ellipse cx="1080" cy="120" rx="180" ry="20"/><ellipse cx="1140" cy="105" rx="70" ry="30"/><ellipse cx="750" cy="290" rx="145" ry="13"/></g>
+<path fill="#91aaa0" d="M0 500Q160 380 320 480T650 460T960 480T1290 410T1600 470V690H0Z"/>
+<path fill="#718e7d" d="M0 550Q160 465 310 540T610 510T910 545T1210 490T1600 530V690H0Z"/>
+<path fill="#526d50" d="M0 610Q170 545 330 600T670 580T1050 590T1370 550T1600 590V720H0Z"/>
+<g opacity=".9"><use href="#tree" transform="translate(60 620) scale(1.2)"/><use href="#tree" transform="translate(110 615) scale(.9)"/><use href="#tree" transform="translate(155 612) scale(1.4)"/><use href="#tree" transform="translate(205 611) scale(.8)"/><use href="#tree" transform="translate(1390 610) scale(1.3)"/><use href="#tree" transform="translate(1450 615) scale(.9)"/><use href="#tree" transform="translate(1500 620) scale(1.6)"/><use href="#tree" transform="translate(1560 620) scale(1.2)"/></g>
+<path fill="url(#water)" d="M0 635Q310 622 610 644T1180 636T1600 630V900H0Z"/>
+<g fill="none" stroke="#e2e8cc" stroke-width="2" opacity=".37"><path d="M190 665h170m45 0h62m220 6h260m250-8h130M110 709h280m80 0h100m190 10h310m100-13h200M250 760h370m80 0h140m180 15h320M450 812h240m80 0h300"/></g>
+<path fill="url(#land)" d="M0 735Q160 790 310 815T650 880Q860 854 1060 826T1600 748V900H0Z"/>
+<path fill="#263f2c" opacity=".85" d="M0 826Q150 855 320 870T670 900H0ZM1600 820Q1410 860 1260 870T920 900H1600Z"/>
+<g><use href="#reed" transform="translate(35 860) scale(1.4)"/><use href="#reed" transform="translate(85 875)"/><use href="#reed" transform="translate(160 895) scale(1.3)"/><use href="#reed" transform="translate(250 900) scale(.8)"/><use href="#reed" transform="translate(1350 900)"/><use href="#reed" transform="translate(1440 890) scale(1.4)"/><use href="#reed" transform="translate(1510 865) scale(1.2)"/><use href="#reed" transform="translate(1570 875) scale(1.6)"/></g>
+</svg>

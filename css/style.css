@@ -83,3 +83,40 @@ button:focus-visible { outline: 3px solid #ffdb63; outline-offset: 4px; }
   .hud, .ammo { padding: 10px; }
   .bullet { width: 12px; }
 }
+
+/* Landscape and game overlay */
+.sky {
+  background: #8dbecb url('../img/landscape.svg') center / cover no-repeat;
+  transition: filter .45s ease;
+}
+.ground { display: none; }
+.night .sky { filter: brightness(.43) saturate(.65) hue-rotate(12deg); }
+.hud { padding: clamp(12px, 2.5vw, 32px); align-items: flex-start; }
+.hud > div {
+  color: #fffaf0;
+  background: #142d35d9;
+  padding: 12px 18px;
+  border-radius: 8px;
+  box-shadow: 0 3px 12px #112b3533;
+}
+.hud h1 { font-size: clamp(1.15rem, 2.2vw, 1.65rem); letter-spacing: -.025em; }
+.hud p { font-size: .82rem; opacity: .9; }
+.sun { box-shadow: 0 0 24px #ffd65d80; border: 0; background: #ffe1a0; }
+.night .sun { box-shadow: 0 0 20px #edf1ff66; }
+.duck { width: clamp(58px, 7vw, 94px); filter: drop-shadow(2px 4px 2px #153b4933); }
+.ammo {
+  inset: auto auto clamp(12px, 2.5vw, 32px) 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  padding: 10px 18px;
+  border: 1px solid #ffffff26;
+  border-radius: 8px;
+  background: #142d35e8;
+  box-shadow: 0 4px 18px #102b3544;
+}
+.ammo p { white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 380px) {
+  .hud > div { padding: 9px 12px; }
+  .ammo { padding: 8px 10px; gap: 8px; }
+}
