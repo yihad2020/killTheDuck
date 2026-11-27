@@ -1,51 +1,30 @@
 # Kill the Duck
 
-A browser-based arcade game inspired by classic duck-hunting games. Built with HTML, CSS and JavaScript to explore animation, DOM events and interactive game state without a backend or build system.
+A small browser arcade game. Hit the moving duck before running out of six attempts. Built with HTML, CSS and JavaScript, without a framework or external dependencies.
 
-## Play locally
+## Run locally
+
+Open `index.html` in a browser, or serve the repository:
 
 ```bash
-git clone https://github.com/yihad2020/killTheDuck.git
-cd killTheDuck
 python -m http.server 8000
 ```
 
-Open [localhost:8000](http://localhost:8000). Alternatively, open `index.html` directly in a browser. The page includes a jQuery CDN script, so internet access is needed to load that dependency.
+Open http://localhost:8000.
 
-## Gameplay
+## Controls
 
-- Click the moving duck before exhausting your six attempts.
-- Every click consumes an ammunition indicator; hitting the duck triggers the win screen.
-- Sound effects and animations provide feedback.
-- Click the sun to switch the scene to a dark sky.
-- Use the restart button to play again.
+- Click or tap the duck to win. Missed shots consume an attempt.
+- Click the sun to switch between day and night.
+- Restart after a win or loss.
 
-## Engineering highlights
+Duck movement uses randomized viewport-relative coordinates and the Web Animations API. The round state is managed independently of the ammunition display. No backend or build step is required.
 
-| Area | Implementation |
-| --- | --- |
-| Rendering | HTML elements styled with CSS |
-| Movement | CSS keyframes with randomized custom properties |
-| Interaction | DOM click handlers and timers |
-| Audio | Browser audio elements |
-| Game state | DOM-based ammunition and win/loss indicators |
+## Files
 
-## Project structure
+- `index.html` — game markup
+- `css/style.css` — scene, layout and theme
+- `js/function.js` — movement, round state and audio
+- `img/`, `sounds/` — game assets
 
-```text
-index.html       # Game markup and audio elements
-css/style.css    # Scene layout, animation and modal styling
-js/function.js   # Interaction and game logic
-img/             # Visual assets
-sounds/          # Audio assets
-```
-
-## Scope and limitations
-
-This is a small frontend learning project. It uses fixed pixel movement ranges, is best experienced on a desktop browser, and has no automated test suite or persistent scoring. Potential improvements include viewport-aware positioning, explicit game state, keyboard controls and timer cleanup.
-
-The game is an independent fan-inspired exercise, not an official Nintendo product. No ownership or redistribution rights over third-party assets are implied.
-
-## Author
-
-[Yihad Salek](https://github.com/yihad2020) · [Portfolio](https://yihadsalek.vercel.app/)
+An independent game inspired by classic arcade games. Third-party assets retain their respective rights.

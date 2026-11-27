@@ -1,71 +1,100 @@
-var duck = document.querySelector('.duck');
-var sun = document.querySelector('.sun');
-var sky = document.querySelector('.sky');
-var divider = document.querySelector('.shape-fill');
-var gunshot_mp3 = document.getElementById('gunshot_mp3');
-var duck_mp3 = document.getElementById('duck_mp3');
-var win = document.querySelector('.win');
-var lose = document.querySelector('.lose');
-var bullets= document.querySelector('.bullets');
-var root = document.querySelector(':root');
-
-/*Funciones listas para ejecutarse*/
-var lost = setInterval(function(){
-if(!document.getElementById("b1") ){
-lose.style.display="block";
-}},1);
-
-var random = setInterval(function(){
-keyframe();
-},5000);
-
-
-/*Keyframe aleatorio*/
-
-function keyframe(){
-    root.style.setProperty('--top1', (Math.floor(Math.random() * 550) + 100) + 'px');
-    root.style.setProperty('--left1', (Math.floor(Math.random() * 1200) + 100) + 'px');
-    root.style.setProperty('--top2', (Math.floor(Math.random() * 550) + 100) + 'px');
-    root.style.setProperty('--left2', (Math.floor(Math.random() * 1200) + 200) + 'px');
-    root.style.setProperty('--top3', (Math.floor(Math.random() * 550) + 100) + 'px');
-    root.style.setProperty('--left3', (Math.floor(Math.random() * 1200) + 100) + 'px');
-}
-
-window.onload = keyframe;
-
-
-/*Funciones onClick*/
-duck.onclick = function(){
-    duck.style.filter='grayscale(100%) brightness(40%) sepia(100%) hue-rotate(-50deg) saturate(600%) contrast(0.8)';
-    kill();
-    win.style.display="block";
+const game = document.querySelector('.container');
+const duck = document.querySelector('.duck');
+const sun = document.querySelector('.sun');
+const bullets = document.querySelector('.bullets');
+const remaining = document.querySelector('#remaining');
+const modal = document.querySelector('.modal');
+const result = document.querySelector('#result');
+const restart = document.querySelector('.restart');
+const audio = {
+  shot: document.querySelector('#gunshot_mp3'),
+  duck: document.querySelector('#duck_mp3'),
 };
 
-sun.onclick = function(){
-    sun.style.background="white";
-    sun.style.boxShadow="0px 0px 35px yellow;"
-    sky.style.background="black";
-    divider.style.fill="black";
-};
+const MAX_ATTEMPTS = 6;
+let attempts = MAX_ATTEMPTS;
+let playing = false;
+let flight;
+let resizeFrame;
 
-
-/*Funciones normales*/
-function kill(){
-    gunshot_mp3.play();
-    duck_mp3.play();
-	var styles;
-    styles = duck.style;
-    styles.webkitAnimationPlayState = 'paused';
-
-        setTimeout(function(){ 
-        duck.style.transform="translateY(500px)";
-        duck.style.transition="all 1s ease-in-out";
-    }, 1000);  
+function playSound(sound) {
+  sound.currentTime = 0;
+  sound.play().catch(() => {});
 }
 
-function gunshot(){
-    bullets.removeChild(bullets.lastElementChild);
-    gunshot_mp3.play();
+function renderAttempts() {
+  remaining.textContent = attempts === 1
+    ? '1 intento restante'
+    : attempts + ' intentos restantes';
+  bullets.replaceChildren(...Array.from({ length: MAX_ATTEMPTS }, (_, i) => {
+    const bullet = document.createElement('span');
+    bullet.className = i < attempts ? 'bullet' : 'bullet used';
+    return bullet;
+  }));
 }
 
-window.addEventListener('click', gunshot , false);
+function randomPosition() {
+  const maxX = Math.max(0, game.clientWidth - duck.offsetWidth);
+  const minY = Math.min(game.querySelector('.hud').offsetHeight + 8, game.clientHeight / 3);
+  const maxY = Math.max(minY, game.clientHeight * .76 - duck.offsetHeight);
+  return 'translate(' + Math.round(Math.random() * maxX) + 'px, ' +
+    Math.round(minY + Math.random() * (maxY - minY)) + 'px)';
+}
+
+function fly() {
+  if (!playing) return;
+  flight?.cancel();
+  const points = Array.from({ length: 4 }, () => ({ transform: randomPosition() }));
+  points.push(points[0]);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  flight = duck.animate(points, {
+    duration: reducedMotion ? 9000 : 5000,
+    easing: 'linear',
+    fill: 'forwards',
+  });
+  flight.onfinish = fly;
+}
+
+function finish(won) {
+  playing = false;
+  flight?.pause();
+  duck.disabled = true;
+  if (won) playSound(audio.duck);
+  result.textContent = won ? '¡Has ganado!' : '¡Has perdido!';
+  modal.showModal();
+  restart.focus();
+}
+
+function shoot(hit) {
+  if (!playing || attempts === 0) return;
+  attempts--;
+  renderAttempts();
+  playSound(audio.shot);
+  if (hit) finish(true);
+  else if (attempts === 0) finish(false);
+}
+
+function start() {
+  if (modal.open) modal.close();
+  attempts = MAX_ATTEMPTS;
+  playing = true;
+  duck.disabled = false;
+  renderAttempts();
+  fly();
+}
+
+game.addEventListener('click', event => {
+  if (event.target.closest('.modal, .hud, .ammo')) return;
+  shoot(event.target === duck);
+});
+sun.addEventListener('click', () => {
+  const night = game.classList.toggle('night');
+  sun.setAttribute('aria-pressed', String(night));
+});
+restart.addEventListener('click', start);
+modal.addEventListener('cancel', event => event.preventDefault());
+window.addEventListener('resize', () => {
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame = requestAnimationFrame(fly);
+});
+start();
